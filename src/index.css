@@ -1,0 +1,200 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", serif;
+
+  --color-pink-accent: #e63988;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  :root {
+    --cursor-default-svg: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 4 L20 10 L13 13 L10 20 Z' fill='none' stroke='%23e63988' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cursor-pointer-svg: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 4 L20 10 L13 13 L10 20 Z' fill='rgba(230,57,136,0.1)' stroke='%23e63988' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cursor-zoom-out-svg: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='%23e63988' stroke-width='2'/%3E%3Cline x1='15' y1='15' x2='21' y2='21' stroke='%23e63988' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='7' y1='10' x2='13' y2='10' stroke='%23e63988' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  .is-dark {
+    --color-pink-accent: #e6007e;
+    --cursor-default-svg: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 4 L20 10 L13 13 L10 20 Z' fill='none' stroke='%23e6007e' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cursor-pointer-svg: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 4 L20 10 L13 13 L10 20 Z' fill='rgba(230,0,126,0.1)' stroke='%23e6007e' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --cursor-zoom-out-svg: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='%23e6007e' stroke-width='2'/%3E%3Cline x1='15' y1='15' x2='21' y2='21' stroke='%23e6007e' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='7' y1='10' x2='13' y2='10' stroke='%23e6007e' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  body {
+    @apply font-sans antialiased transition-colors duration-500;
+    cursor:
+      var(--cursor-default-svg) 4 4,
+      auto !important;
+  }
+
+  a,
+  button,
+  [role="button"],
+  .cursor-pointer {
+    cursor:
+      var(--cursor-pointer-svg) 4 4,
+      pointer !important;
+  }
+
+  .cursor-default {
+    cursor:
+      var(--cursor-default-svg) 4 4,
+      default !important;
+  }
+
+  .cursor-zoom-out {
+    cursor:
+      var(--cursor-zoom-out-svg) 10 10,
+      zoom-out !important;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    span,
+    li {
+      background-image: radial-gradient(
+        circle 60px at var(--mouse-x, 50vw) var(--mouse-y, 50vh),
+        var(--color-pink-accent) 0%,
+        currentColor 100%
+      );
+      background-attachment: fixed;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Invert mouse spotlight color in dark mode */
+    .is-dark h1,
+    .is-dark h2,
+    .is-dark h3,
+    .is-dark h4,
+    .is-dark h5,
+    .is-dark h6,
+    .is-dark p,
+    .is-dark span,
+    .is-dark li {
+      background-image: radial-gradient(
+        circle 60px at var(--mouse-x, 50vw) var(--mouse-y, 50vh),
+        #e6007e 0%,
+        currentColor 100%
+      );
+    }
+
+    /* Only override pink-accent color for proper text elements */
+    h1.text-pink-accent,
+    h2.text-pink-accent,
+    h3.text-pink-accent,
+    h4.text-pink-accent,
+    h5.text-pink-accent,
+    h6.text-pink-accent,
+    p.text-pink-accent,
+    span.text-pink-accent,
+    li.text-pink-accent {
+      background-image: radial-gradient(
+        circle 60px at var(--mouse-x, 50vw) var(--mouse-y, 50vh),
+        var(--color-pink-accent) 0%,
+        currentColor 100%
+      ) !important;
+    }
+
+    /* Green spotlight for pink-accent in dark mode */
+    .is-dark h1.text-pink-accent,
+    .is-dark h2.text-pink-accent,
+    .is-dark h3.text-pink-accent,
+    .is-dark h4.text-pink-accent,
+    .is-dark h5.text-pink-accent,
+    .is-dark h6.text-pink-accent,
+    .is-dark p.text-pink-accent,
+    .is-dark span.text-pink-accent,
+    .is-dark li.text-pink-accent,
+    .is-dark h1.text-green-accent,
+    .is-dark h2.text-green-accent,
+    .is-dark h3.text-green-accent,
+    .is-dark h4.text-green-accent,
+    .is-dark h5.text-green-accent,
+    .is-dark h6.text-green-accent,
+    .is-dark p.text-green-accent,
+    .is-dark span.text-green-accent,
+    .is-dark li.text-green-accent {
+      background-image: radial-gradient(
+        circle 60px at var(--mouse-x, 50vw) var(--mouse-y, 50vh),
+        #e6007e 0%,
+        currentColor 100%
+      ) !important;
+    }
+  }
+
+  .is-dark .text-pink-accent {
+    color: #e6007e !important;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20 shadow-xl;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-md bg-black/20 border border-white/10 shadow-2xl;
+  }
+
+  .text-glow-pink {
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-pink-accent/30 rounded-full hover:bg-pink-accent/50 transition-colors;
+}
+
+.is-dark ::-webkit-scrollbar-thumb,
+body.is-dark ::-webkit-scrollbar-thumb,
+html.is-dark ::-webkit-scrollbar-thumb {
+  @apply bg-[#e6007e]/30 hover:bg-[#e6007e]/50;
+}
+
